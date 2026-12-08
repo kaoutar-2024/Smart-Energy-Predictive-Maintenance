@@ -2,6 +2,7 @@ import json
 import os
 import logging
 import psycopg
+from live_detection import assess
 import paho.mqtt.client as mqtt
 
 logging.basicConfig(level=logging.INFO)
@@ -13,8 +14,9 @@ def on_message(client, userdata, message):
     try:
         row = json.loads(message.payload)
         values = tuple(row[k] for k in ("ts", "asset", "power", "voltage", "current"))
+        expected, residual, anomaly = assess(row["asset"], row["power"], row["tick"])
         with psycopg.connect(host="db", dbname="energy", user="energy", password=os.environ["DB_PASSWORD"]) as conn:
-            conn.execute("INSERT INTO telemetry(ts,asset,power,voltage,current) VALUES (%s,%s,%s,%s,%s)", values)
+            conn.execute("INSERT INTO telemetry(ts,asset,power,voltage,current,expected_power,residual,anomaly) VALUES (%s,%s,%s,%s,%s,%s,%s,%s)", values + (expected,residual,anomaly))
         logging.info("Stored reading for %s", row["asset"])
     except (ValueError, KeyError, psycopg.Error):
         logging.exception("Reading could not be stored")
