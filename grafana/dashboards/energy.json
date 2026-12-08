@@ -76,6 +76,29 @@
           "rawSql": "SELECT ts AS time, voltage AS value, asset AS metric FROM telemetry WHERE $__timeFilter(ts) ORDER BY ts"
         }
       ]
+    },
+    {
+      "id": 4,
+      "title": "Detected anomalies",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "postgres",
+        "uid": "energy-db"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "format": "time_series",
+          "rawQuery": true,
+          "rawSql": "SELECT ts AS time, CASE WHEN anomaly THEN 1 ELSE 0 END AS value, asset AS metric FROM telemetry WHERE $__timeFilter(ts) AND anomaly IS NOT NULL ORDER BY ts"
+        }
+      ]
     }
   ]
 }
