@@ -1,20 +1,18 @@
-import numpy as np
-import pandas as pd
 import streamlit as st
-from sklearn.ensemble import IsolationForest
+from sklearn.metrics import precision_score, recall_score
+from energy import simulate, detect
+
+st.set_page_config(page_title="Energy monitoring", layout="wide")
 st.title("Renewable energy monitoring")
-rng = np.random.default_rng(42)
-n = 500
-irradiance = rng.uniform(100,1000,n)
-power = irradiance * 0.2 + rng.normal(0,3,n)
-power[400:420] *= 0.45
-df = pd.DataFrame({"irradiance":irradiance,"power":power})
-df["residual"] = df.power - 0.2*df.irradiance
-model = IsolationForest(random_state=42, contamination=0.03)
-model.fit(df[["residual"]].iloc[:300])
-df["anomaly"] = model.predict(df[["residual"]]) == -1
-st.caption("Synthetic data; anomaly detection demonstration only.")
+st.caption("Synthetic solar telemetry — anomaly detection demonstration.")
+df = simulate()
+df["anomaly"] = detect(df)
+test = df.iloc[300:]
+a,b,c = st.columns(3)
+a.metric("Flagged readings", int(test.anomaly.sum()))
+b.metric("Precision", f"{precision_score(test.injected_fault,test.anomaly,zero_division=0):.2f}")
+c.metric("Recall", f"{recall_score(test.injected_fault,test.anomaly,zero_division=0):.2f}")
 st.line_chart(df[["power"]])
-st.metric("Flagged readings", int(df.anomaly.iloc[300:].sum()))
-st.dataframe(df.iloc[300:][df.anomaly.iloc[300:]])
+st.subheader("Flagged readings")
+st.dataframe(test[test.anomaly])
 st.download_button("Export CSV",df.to_csv(index=False),"energy.csv")
