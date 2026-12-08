@@ -31,7 +31,7 @@ The dashboard displays power, flagged readings and a CSV export.
 
 ## Limitations and next steps
 
-The current version is a solar-output anomaly demonstration, not a validated failure predictor. A separate live telemetry stack is provided below; its integration tests are pending. The offline anomaly model is not yet connected to the live stream. Evaluation on independent real-world data remains future work; the live simulator includes synthetic wind telemetry. No performance metrics are claimed.
+The current version is a solar-output anomaly demonstration, not a validated failure predictor. A separate live telemetry stack is provided below; its integration tests are pending. The live stream uses a separate deterministic residual detector; the offline Isolation Forest remains a separate experiment. Evaluation on independent real-world data remains future work; the live simulator includes synthetic wind telemetry. No performance metrics are claimed.
 
 ## Automated checks
 
@@ -71,3 +71,16 @@ The database and dashboard volumes persist after shutdown. The MQTT broker is an
 ## Visual architecture
 
 ![Energy telemetry architecture](docs/architecture.svg)
+
+## Live anomaly detection
+
+The simulator sends its tick index with each measurement. The ingestion service compares measured power with the known synthetic baseline and flags absolute residuals above 12 W. This is a deterministic lab detector, not a trained predictive maintenance model. Grafana includes a binary anomaly timeline.
+
+For an existing database volume, apply the migration before rebuilding:
+
+```bash
+docker compose exec -T db psql -U energy -d energy -f /docker-entrypoint-initdb.d/02-alerts.sql
+docker compose up -d --build
+```
+
+If the migration file is not mounted yet, run docker compose up -d db first. New volumes apply it automatically. Run python -m unittest discover -s tests -v for the local tests. End-to-end verification is pending.
