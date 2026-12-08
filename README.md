@@ -88,3 +88,9 @@ If the migration file is not mounted yet, run docker compose up -d db first. New
 ## Automated checks
 
 [View GitHub Actions runs](https://github.com/kaoutar-2024/Smart-Energy-Predictive-Maintenance/actions). The workflow performs selected prototype checks; a successful run does not establish full runtime integration or hardware validation.
+
+## Animated concept demonstration
+
+![Concept demonstration](docs/demo-cycle.svg)
+
+This animation explains the intended workflow; it is not a runtime recording. Some viewers may display a static frame.
