@@ -18,7 +18,7 @@
 
 [Verified test results](https://github.com/kaoutar-2024/Smart-Energy-Predictive-Maintenance/actions/runs/48156541301) · [Demo export workflow](https://github.com/kaoutar-2024/Smart-Energy-Predictive-Maintenance/actions/runs/48157190222) · [Validation scope and limitations](docs/validation.md)
 
-The demo export workflow passed and its artifact is available: **[Download demonstration archive (GIF / MP4)](https://github.com/kaoutar-2024/Smart-Energy-Predictive-Maintenance/actions/runs/48157190222/artifacts/16214531728)**. GitHub sign-in may be required. This archive expires on March 8, 2027; rerun the workflow to regenerate it. These are generated simulations, not recordings of a physical installation.
+The permanent GIF and MP4 below are generated software demonstrations; actual browser captures are provided separately.
 
 ## Generated demonstration
 
