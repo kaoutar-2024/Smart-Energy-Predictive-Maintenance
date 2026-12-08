@@ -1,4 +1,26 @@
-# Smart Energy and Predictive Maintenance
+<h1 align="center">Smart Energy & Predictive Maintenance</h1>
+<p align="center"><strong>Renewable energy telemetry and anomaly detection lab</strong></p>
+<p align="center">Python · MQTT · TimescaleDB · Grafana · Docker</p>
+<p align="center"><a href="https://github.com/kaoutar-2024/Smart-Energy-Predictive-Maintenance/actions/runs/48156541301"><img alt="Verified workflow" src="https://img.shields.io/badge/verified%20workflow-passed-brightgreen"></a> <a href="https://github.com/kaoutar-2024/Smart-Energy-Predictive-Maintenance/actions"><img alt="CI" src="https://github.com/kaoutar-2024/Smart-Energy-Predictive-Maintenance/actions/workflows/checks.yml/badge.svg"></a> <img alt="Scope" src="https://img.shields.io/badge/scope-software%20prototype-blue"></p>
+
+## Highlights
+
+- Synthetic solar and wind telemetry
+- Offline Isolation Forest experiment
+- Live residual-based anomaly detection
+- Docker integration test and Grafana health check
+
+## Visual overview
+
+![Architecture](docs/architecture.svg)
+
+![Illustrative animation](docs/demo-cycle.svg)
+
+[Verified test results](https://github.com/kaoutar-2024/Smart-Energy-Predictive-Maintenance/actions/runs/48156541301) · [Demo export workflow](https://github.com/kaoutar-2024/Smart-Energy-Predictive-Maintenance/actions/runs/48157190222) · [Validation scope and limitations](docs/validation.md)
+
+The demo workflow is configured to export GIF and MP4 files as artifacts. Check its status before downloading. These are generated simulations, not recordings of a physical installation.
+
+## Project details
 
 A renewable-energy monitoring prototype focused on identifying abnormal power output relative to irradiance. Synthetic readings make it possible to experiment without access to an energy installation.
 
@@ -31,11 +53,11 @@ The dashboard displays power, flagged readings and a CSV export.
 
 ## Limitations and next steps
 
-The current version is a solar-output anomaly demonstration, not a validated failure predictor. A separate live telemetry stack is provided below; its integration tests are pending. The live stream uses a separate deterministic residual detector; the offline Isolation Forest remains a separate experiment. Evaluation on independent real-world data remains future work; the live simulator includes synthetic wind telemetry. No performance metrics are claimed.
+The current version is a solar-output anomaly demonstration, not a validated failure predictor. A separate live telemetry stack is provided below; its integration smoke test passed. The live stream uses a separate deterministic residual detector; the offline Isolation Forest remains a separate experiment. Evaluation on independent real-world data remains future work; the live simulator includes synthetic wind telemetry. No performance metrics are claimed.
 
 ## Automated checks
 
-Run `python -m unittest discover -s tests -v` from the repository root after installing dependencies. The test suite is provided but has not yet been verified in the target environment.
+Run `python -m unittest discover -s tests -v` from the repository root after installing dependencies. The unit tests passed in GitHub Actions.
 
 ## Live telemetry stack
 
@@ -66,7 +88,7 @@ docker compose exec db psql -U energy -d energy -c "SELECT asset, count(*) FROM 
 docker compose down
 ```
 
-The database and dashboard volumes persist after shutdown. The MQTT broker is anonymous and intended only for this local lab. Database writes currently use one connection per message; duplicate delivery and database outages are not handled reliably. Grafana uses the lab database account; a production deployment would require a read-only role, authentication and encrypted transport. The live stack has not been executed end to end yet.
+The database and dashboard volumes persist after shutdown. The MQTT broker is anonymous and intended only for this local lab. Database writes currently use one connection per message; duplicate delivery and database outages are not handled reliably. Grafana uses the lab database account; a production deployment would require a read-only role, authentication and encrypted transport. The live stack passed its automated ingestion and Grafana health smoke test.
 
 ## Visual architecture
 
@@ -83,7 +105,7 @@ docker compose exec -T db psql -U energy -d energy -f /docker-entrypoint-initdb.
 docker compose up -d --build
 ```
 
-If the migration file is not mounted yet, run docker compose up -d db first. New volumes apply it automatically. Run python -m unittest discover -s tests -v for the local tests. End-to-end verification is pending.
+If the migration file is not mounted yet, run docker compose up -d db first. New volumes apply it automatically. Run python -m unittest discover -s tests -v for the local tests. The automated ingestion smoke test passed.
 
 ## Automated checks
 
