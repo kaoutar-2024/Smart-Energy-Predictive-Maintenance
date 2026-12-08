@@ -20,6 +20,14 @@
 
 The demo export workflow passed and its artifact is available: **[Download demonstration archive (GIF / MP4)](https://github.com/kaoutar-2024/Smart-Energy-Predictive-Maintenance/actions/runs/48157190222/artifacts/16214531728)**. GitHub sign-in may be required. This archive expires on March 8, 2027; rerun the workflow to regenerate it. These are generated simulations, not recordings of a physical installation.
 
+## Generated demonstration
+
+![Synthetic solar anomaly detection](docs/media/demo.gif)
+
+[View MP4 demonstration](docs/media/demo.mp4)
+
+Generated from synthetic solar inputs evaluated by the live residual detector. This is not a Grafana screen recording or evidence of real equipment failure prediction.
+
 ## Project details
 
 A renewable-energy monitoring prototype focused on identifying abnormal power output relative to irradiance. Synthetic readings make it possible to experiment without access to an energy installation.
