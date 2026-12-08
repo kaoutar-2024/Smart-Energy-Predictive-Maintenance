@@ -84,3 +84,7 @@ docker compose up -d --build
 ```
 
 If the migration file is not mounted yet, run docker compose up -d db first. New volumes apply it automatically. Run python -m unittest discover -s tests -v for the local tests. End-to-end verification is pending.
+
+## Automated checks
+
+[View GitHub Actions runs](https://github.com/kaoutar-2024/Smart-Energy-Predictive-Maintenance/actions). The workflow performs selected prototype checks; a successful run does not establish full runtime integration or hardware validation.
