@@ -124,3 +124,9 @@ If the migration file is not mounted yet, run docker compose up -d db first. New
 ![Concept demonstration](docs/demo-cycle.svg)
 
 This animation explains the intended workflow; it is not a runtime recording. Some viewers may display a static frame.
+
+## Live Grafana dashboard
+
+![Grafana dashboard captured from the running Docker lab](docs/media/grafana-ui.png)
+
+Browser capture from the running synthetic telemetry stack. [Integration and capture run](https://github.com/kaoutar-2024/Smart-Energy-Predictive-Maintenance/actions/runs/48158789081).
