@@ -14,3 +14,9 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: python -m py_compile producer.py ingestion.py live_detection.py
       - run: cp .env.example .env && docker compose config --quiet
+      - run: docker compose up -d --build
+      - run: python tests/stack_integration.py
+      - if: failure()
+        run: docker compose logs --tail=100
+      - if: always()
+        run: docker compose down -v
