@@ -31,8 +31,39 @@ The dashboard displays power, flagged readings and a CSV export.
 
 ## Limitations and next steps
 
-The current version is a solar-output anomaly demonstration, not a validated failure predictor. MQTT ingestion, TimescaleDB persistence and Grafana integration are not connected yet. Evaluation on independent real-world data and wind telemetry are future work. No performance metrics are claimed.
+The current version is a solar-output anomaly demonstration, not a validated failure predictor. A separate live telemetry stack is provided below; its integration tests are pending. The offline anomaly model is not yet connected to the live stream. Evaluation on independent real-world data remains future work; the live simulator includes synthetic wind telemetry. No performance metrics are claimed.
 
 ## Automated checks
 
 Run `python -m unittest discover -s tests -v` from the repository root after installing dependencies. The test suite is provided but has not yet been verified in the target environment.
+
+## Live telemetry stack
+
+```mermaid
+flowchart LR
+ P[Solar and wind simulator] -->|MQTT QoS 1| M[Mosquitto]
+ M --> I[Python ingestion]
+ I --> T[(TimescaleDB)]
+ T --> G[Grafana]
+```
+
+With Docker Desktop running, copy `.env.example` to `.env` and replace both example passwords. From the repository root:
+
+```powershell
+Copy-Item .env.example .env
+# Edit .env before starting
+docker compose up -d --build
+docker compose ps
+docker compose logs -f ingestion
+```
+
+Open http://localhost:3000 and sign in as admin using GRAFANA_PASSWORD. Select the Renewable Energy Lab dashboard. The simulator publishes two synthetic assets every two seconds.
+
+Verify database ingestion:
+
+```bash
+docker compose exec db psql -U energy -d energy -c "SELECT asset, count(*) FROM telemetry GROUP BY asset;"
+docker compose down
+```
+
+The database and dashboard volumes persist after shutdown. The MQTT broker is anonymous and intended only for this local lab. Database writes currently use one connection per message; duplicate delivery and database outages are not handled reliably. Grafana uses the lab database account; a production deployment would require a read-only role, authentication and encrypted transport. The live stack has not been executed end to end yet.
