@@ -67,3 +67,7 @@ docker compose down
 ```
 
 The database and dashboard volumes persist after shutdown. The MQTT broker is anonymous and intended only for this local lab. Database writes currently use one connection per message; duplicate delivery and database outages are not handled reliably. Grafana uses the lab database account; a production deployment would require a read-only role, authentication and encrypted transport. The live stack has not been executed end to end yet.
+
+## Visual architecture
+
+![Energy telemetry architecture](docs/architecture.svg)
